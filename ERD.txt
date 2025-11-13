@@ -1,0 +1,81 @@
+
+ ERD Hệ thống Quản Lý Siêu Thị (QuanLySieuThi)
+ Người thiết kế Nguyễn Hồng Đăng
+ Dành cho dbdiagram.io
+
+
+Table NhaCungCap {
+  MaNCC int [pk]
+  TenNCC nvarchar(100)
+  DiaChi nvarchar(255)
+  SoDienThoai varchar(15)
+}
+
+Table MatHang {
+  MaMH int [pk]
+  TenMH nvarchar(100)
+  Gia decimal(10,2)
+  MaNCC int [ref  NhaCungCap.MaNCC]
+}
+
+Table GianHang {
+  MaGH int [pk]
+  TenGH nvarchar(100)
+}
+
+Table MatHang_GianHang {
+  MaMH int [ref  MatHang.MaMH]
+  MaGH int [ref  GianHang.MaGH]
+  indexes {
+    (MaMH, MaGH) [pk]
+  }
+}
+
+Table NhanVien {
+  MaNV int [pk]
+  TenNV nvarchar(100)
+  DiaChi nvarchar(255)
+}
+
+Table KhachHang {
+  MaKH int [pk]
+  HoTen nvarchar(100)
+  DiaChi nvarchar(255)
+  SoDienThoai varchar(15)
+}
+
+Table HoaDon {
+  MaHD int [pk]
+  NgayLap date
+  MaNV int [ref  NhanVien.MaNV]
+  MaKH int [ref  KhachHang.MaKH]
+}
+
+Table ChiTietHD {
+  MaHD int [ref  HoaDon.MaHD]
+  MaMH int [ref  MatHang.MaMH]
+  SoLuong int
+  DonGia decimal(10,2)
+  indexes {
+    (MaHD, MaMH) [pk]
+  }
+}
+
+
+ Relationships summary
+
+
+Ref MatHang.MaNCC  NhaCungCap.MaNCC
+Ref MatHang_GianHang.MaMH  MatHang.MaMH
+Ref MatHang_GianHang.MaGH  GianHang.MaGH
+Ref HoaDon.MaNV  NhanVien.MaNV
+Ref HoaDon.MaKH  KhachHang.MaKH
+Ref ChiTietHD.MaHD  HoaDon.MaHD
+Ref ChiTietHD.MaMH  MatHang.MaMH
+
+
+ Notes
+ - MatHang_GianHang là bảng trung gian nhiều–nhiều
+ - HoaDon – ChiTietHD là quan hệ 1–n
+ - Có thể mở rộng thêm Log_HoaDon, User_Role sau
+
